@@ -1,6 +1,6 @@
 {
   "name": "pick-what-we-watch",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Local family movie and TV night voting",
   "main": "electron-main.js",
