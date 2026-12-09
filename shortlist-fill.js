@@ -97,10 +97,10 @@ function plexFillCandidates(settings, genreNames, eras, minDuration = 0, maxDura
   const rows = db.prepare(`SELECT id,title,type,year,poster,summary,rating,audience_rating,duration_mins,genres,section_id,labels
     FROM plex_titles WHERE section_id IN (${placeholders})`).all(...sectionIds);
   const selectedGenres = genreNames.map(name => fillGenres[name]);
-  const labelFilters = new Set(settings.labels);
+  const labelFilters = new Set((settings.labels || []).map(label => String(label).trim()));
   const effectiveMax = effectiveMaxDuration(maxDuration);
   const matches = rows.filter(item => {
-    const labels = JSON.parse(item.labels || '[]').map(label => String(label).toLowerCase());
+    const labels = JSON.parse(item.labels || '[]').map(label => String(label));
     if (labelFilters.size && !labels.some(label => labelFilters.has(label))) return false;
     if (eras.length && !eras.some(era => item.year >= era.start && item.year <= era.end)) return false;
     const genres = JSON.parse(item.genres || '[]').map(genre => String(genre).trim().toLowerCase());

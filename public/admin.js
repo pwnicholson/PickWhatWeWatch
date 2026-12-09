@@ -198,20 +198,26 @@ function renderLibraries(libraries, selected = sectionIds.value.split(',').map(v
 function renderLabels(labels, selected = labelsInput.value.split(',').map(value => value.trim()).filter(Boolean)) {
   const checks = document.getElementById('label-checks');
   const selectedSet = new Set(selected.map(label => label.toLocaleLowerCase()));
-  checks.replaceChildren(...labels.map(name => {
+  checks.replaceChildren(...labels.map(entry => {
+    const key = String(entry.key);
+    const name = entry.title;
     const label = document.createElement('label');
     label.className = 'label-check';
     const input = document.createElement('input');
     input.type = 'checkbox';
-    input.value = name;
-    input.checked = selectedSet.has(name.toLocaleLowerCase());
+    input.value = key;
+    input.checked = selectedSet.has(key.toLocaleLowerCase()) || selectedSet.has(name.toLocaleLowerCase());
     input.addEventListener('change', () => {
       labelsInput.value = [...document.querySelectorAll('#label-checks input:checked')].map(control => control.value).join(',');
     });
     label.append(input, document.createTextNode(name));
     return label;
   }));
-  labelsInput.value = [...document.querySelectorAll('#label-checks input:checked')].map(input => input.value).join(',');
+  if (labels.length) {
+    labelsInput.value = [...document.querySelectorAll('#label-checks input:checked')].map(input => input.value).join(',');
+  } else {
+    labelsInput.value = selected.join(',');
+  }
   updatePlexControls();
 }
 
@@ -251,6 +257,30 @@ async function loadLibraries(saveFirst = true) {
   }
 }
 
+async function loadLabels(saveFirst = true) {
+  const button = document.getElementById('load-labels');
+  const status = document.getElementById('label-status');
+  const ids = selectedIds();
+  if (!ids.length) {
+    status.textContent = 'Select one or more libraries first.';
+    status.className = 'status error';
+    return;
+  }
+  button.disabled = true;
+  try {
+    if (saveFirst) await saveSettings(false);
+    const { labels } = await API.request(`/api/plex/labels?sectionIds=${encodeURIComponent(ids.join(','))}`);
+    renderLabels(labels);
+    status.textContent = `${labels.length} labels loaded.`;
+    status.className = 'status success';
+  } catch (error) {
+    status.textContent = error.message;
+    status.className = 'status error';
+  } finally {
+    button.disabled = false;
+  }
+}
+
 async function initializePlex(plexSettings) {
   if (plexSettings.plexOAuth) {
     try {
@@ -261,7 +291,10 @@ async function initializePlex(plexSettings) {
       plexAuthStatus.className = 'status error';
     }
   }
-  if (plexUrl.value) await loadLibraries(false);
+  if (plexUrl.value) {
+    await loadLibraries(false);
+    if (selectedIds().length) await loadLabels(false);
+  }
 }
 
 async function loadAdmin() {
@@ -910,29 +943,7 @@ plexServer.addEventListener('change', async () => {
 
 document.getElementById('load-libraries').addEventListener('click', () => loadLibraries(true));
 
-document.getElementById('load-labels').addEventListener('click', async event => {
-  const button = event.currentTarget;
-  const status = document.getElementById('label-status');
-  const ids = selectedIds();
-  if (!ids.length) {
-    status.textContent = 'Select one or more libraries first.';
-    status.className = 'status error';
-    return;
-  }
-  button.disabled = true;
-  try {
-    await saveSettings(false);
-    const { labels } = await API.request(`/api/plex/labels?sectionIds=${encodeURIComponent(ids.join(','))}`);
-    renderLabels(labels);
-    status.textContent = `${labels.length} labels loaded.`;
-    status.className = 'status success';
-  } catch (error) {
-    status.textContent = error.message;
-    status.className = 'status error';
-  } finally {
-    button.disabled = false;
-  }
-});
+document.getElementById('load-labels').addEventListener('click', () => loadLabels());
 
 document.getElementById('sync-plex').addEventListener('click', async event => {
   const button = event.currentTarget;

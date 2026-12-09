@@ -108,7 +108,7 @@ function config() {
     serverUrl: getSetting('plex_url').trim().replace(/\/+$/, ''),
     plexToken: getSetting('plex_token'),
     sectionIds: getSetting('plex_sections'),
-    labels: getSetting('plex_labels').split(',').map(value => value.trim().toLowerCase()).filter(Boolean),
+    labels: getSetting('plex_labels').split(',').map(value => value.trim()).filter(Boolean),
     tmdbKey: getSetting('tmdb_key'),
     omdbKey: getSetting('omdb_api_key') || process.env.OMDB_API_KEY || '',
     max_movie_rating: getSetting('max_movie_rating', 'ALL'),
