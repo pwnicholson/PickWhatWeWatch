@@ -198,9 +198,16 @@ function renderLibraries(libraries, selected = sectionIds.value.split(',').map(v
 function renderLabels(labels, selected = labelsInput.value.split(',').map(value => value.trim()).filter(Boolean)) {
   const checks = document.getElementById('label-checks');
   const selectedSet = new Set(selected.map(label => label.toLocaleLowerCase()));
-  checks.replaceChildren(...labels.map(entry => {
-    const key = String(entry.key);
-    const name = entry.title;
+  const entries = labels.map(entry => {
+    const key = entry && typeof entry === 'object'
+      ? String(entry.key ?? entry.title ?? '').trim()
+      : String(entry ?? '').trim();
+    const name = entry && typeof entry === 'object'
+      ? String(entry.title ?? entry.key ?? '').trim()
+      : key;
+    return { key, name };
+  }).filter(entry => entry.key);
+  checks.replaceChildren(...entries.map(({ key, name }) => {
     const label = document.createElement('label');
     label.className = 'label-check';
     const input = document.createElement('input');
@@ -213,7 +220,7 @@ function renderLabels(labels, selected = labelsInput.value.split(',').map(value 
     label.append(input, document.createTextNode(name));
     return label;
   }));
-  if (labels.length) {
+  if (entries.length) {
     labelsInput.value = [...document.querySelectorAll('#label-checks input:checked')].map(input => input.value).join(',');
   } else {
     labelsInput.value = selected.join(',');

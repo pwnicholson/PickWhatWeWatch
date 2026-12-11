@@ -6,15 +6,17 @@ A living backlog of planned features, distribution improvements, and future enha
 
 ## Distribution, Packaging & Legal Compliance
 
+- [ ] **Improve user Experience/Security Errors**
+  - Enable whatever security and certificate settings are needed so that users browsing the site that is hosted on a local LAN don't get errors related to security certificates (some users are blocked entirely from visiting due to browser/device settings)
 - [ ] **Legal Disclaimers & Attribution Footer:**
   - Add required TMDB attribution notice (*"This product uses the TMDB API but is not endorsed or certified by TMDB"*) alongside the TMDB logo.
   - Clarify that *Pick What We Watch* is an independent, unofficial community tool not affiliated with or endorsed by Plex Inc., Jellyfin, TMDB, or OMDb, and that all posters, metadata, and trademarks belong to their respective owners.
   - Include a `THIRD-PARTY-NOTICES.md` / **About & Licenses** modal crediting open-source libraries (`express`, `better-sqlite3`, etc.).
 - [ ] **GitHub README & Documentation Overhaul:**
   - Rewrite `README.md` with a clear elevator pitch, feature overview, screenshots, and a step-by-step **Quick Start** guide.
-- [ ] **Windows & macOS Desktop Installers (Electron / Tauri):**
-  - Package native `.exe` (Windows) and `.dmg` (macOS) installers with a custom application icon.
-  - Store the SQLite database in the OS user-data directory (`%APPDATA%` / `~/Library/Application Support`) so updates preserve user data.
+- [ ] **macOS Desktop Installer (Electron / Tauri):**
+  - Package native `.dmg` (macOS) installer with a custom application icon.
+  - Store the SQLite database in the OS user-data directory (`~/Library/Application Support`) so updates preserve user data.
   - **First-Run Setup:** Prompt the user to set an Admin PIN on initial launch.
   - **System Tray / Menu Bar Mode:** Support running minimized in the Windows system tray / macOS menu bar with an optional **"Launch at System Startup"** toggle.
 - [ ] **Admin PIN Reset Mechanism & Docs:**
