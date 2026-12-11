@@ -4,21 +4,27 @@ A living backlog of planned features, distribution improvements, and future enha
 
 ---
 
-## Distribution, Packaging & Legal Compliance
+## Bug Fixes and Priority issues
 
+- [ ] **Fix modal pop-up issue on local admin app**
+  - When using the local Windows app version of the admin panel instead of the web interface, anything that pops up for input using a modal (like naming a saved playlist) doesn't work. There is no modal popup.
 - [ ] **Improve user Experience/Security Errors**
   - Enable whatever security and certificate settings are needed so that users browsing the site that is hosted on a local LAN don't get errors related to security certificates (some users are blocked entirely from visiting due to browser/device settings)
 - [ ] **Legal Disclaimers & Attribution Footer:**
   - Add required TMDB attribution notice (*"This product uses the TMDB API but is not endorsed or certified by TMDB"*) alongside the TMDB logo.
-  - Clarify that *Pick What We Watch* is an independent, unofficial community tool not affiliated with or endorsed by Plex Inc., Jellyfin, TMDB, or OMDb, and that all posters, metadata, and trademarks belong to their respective owners.
+  - Clarify that *Pick What We Watch* is an independent, unofficial community tool not affiliated with or endorsed by Plex Inc., Jellyfin, TMDB, OMDb, or any of the streaming services, and that all posters, metadata, and trademarks belong to their respective owners.
   - Include a `THIRD-PARTY-NOTICES.md` / **About & Licenses** modal crediting open-source libraries (`express`, `better-sqlite3`, etc.).
-- [ ] **GitHub README & Documentation Overhaul:**
-  - Rewrite `README.md` with a clear elevator pitch, feature overview, screenshots, and a step-by-step **Quick Start** guide.
+- [ ] **Genres:**
+  - Add "Musicals" and "History" to genres.
+
+
+## Distribution, Packaging & Legal Compliance
+
 - [ ] **macOS Desktop Installer (Electron / Tauri):**
   - Package native `.dmg` (macOS) installer with a custom application icon.
   - Store the SQLite database in the OS user-data directory (`~/Library/Application Support`) so updates preserve user data.
   - **First-Run Setup:** Prompt the user to set an Admin PIN on initial launch.
-  - **System Tray / Menu Bar Mode:** Support running minimized in the Windows system tray / macOS menu bar with an optional **"Launch at System Startup"** toggle.
+  - **Menu Bar Mode:** Support running minimized in the Windows system tray / macOS menu bar with an optional **"Launch at System Startup"** toggle.
 - [ ] **Admin PIN Reset Mechanism & Docs:**
   - Add a local `--reset-pin` CLI flag and a **"Reset Admin PIN"** option in the local system tray/menu bar menu (accessible only on the host machine), plus clear recovery steps in the README.
 - [ ] **Full Config & Data Backup / Restore (`.json`):**
@@ -28,17 +34,34 @@ A living backlog of planned features, distribution improvements, and future enha
 
 ## Media Sources & Poster Handling
 
-- [ ] **Prioritize Local Plex (or Jellyfin, etcc) Content by Default:**
-  - Titles matched to a local Plex library should default to pulling the user's custom/local Plex poster (`{plexUrl}{thumb}?X-Plex-Token={token}`) whenever available, falling back to TMDB only when no local Plex artwork exists.
-  - Use local Plex library default for pulling the user's custom/local Plex data for genres, actors, directors, etc. whenever available, falling back to TMDB only when no local Plex data exists.
+- [ ] **Prioritize Local Plex (or Jellyfin, etc) Content by Default:**
+  - Titles matched to a local-hosted library (like Plex) should default to pulling the user's custom/local poster (`{plexUrl}{thumb}?X-Plex-Token={token}`) whenever available, falling back to TMDB only when no local Plex artwork exists.
+  - Use local Plex library default for pulling the user's custom/local hosted (Plex,) data for dates, genres, actors, directors, etc. whenever available, falling back to TMDB only when no local Plex data exists.
 - [ ] **Jellyfin & Media Server Competitor Support:**
   - Add modular media-server connectors for **Jellyfin**, **Emby**, and **Kodi** alongside Plex so self-hosters running alternative media servers can sync libraries, collections/tags, posters, and deep links.
-  - Pull genres, 
 
 
 ---
 
 ## Voting Experience & Spoiler Controls
+
+- [ ] **Exclusionary Filters:**
+  - Offer the ability to have "include" and "exclude" for each genre so you can search for things that are "Sci-fi" but NOT "Action", as an example.
+- [ ] **Checkboxes for Content Ratings:**
+  - Allow admin to select which content ratings they want included (so you can say only PG-13 and R, not G/PG, for example)
+- [ ] **Spoiler-Free Mode (Optional "No Posters"):**
+  - Add an optional admin toggle (default: **Off**) for **"Hide Posters (No-Spoiler Mode)"** to conceal cover art during voting when desired.
+- [ ] **In-App Trailer Previews (`/vote`):**
+  - Add a **"Watch Trailer"** button on ballot cards that opens an embedded YouTube trailer modal (via TMDB's `/videos` endpoint) so undecided voters can preview a title without leaving the app.
+- [ ] **Direct "Watch Now" Deep Links (`/results`):**
+  - Add a direct **"Open in Plex / Jellyfin"** button (launching the title's server web URL) or **"Where to Watch"** link on the winning card in `/results`.
+- [ ] **Clarify Scores:**
+  - Separate ratings so Metacritic & RT are on a line that says "Critics:" and IMDB is ona line that says "Audience:" 
+  - Add TMDB audience scores to the "Audience" line
+  - Add local server scores (Plex, etc) where available and highlight when this is a user-provided score
+
+
+## Voting Process and Styles
 
 - [ ] **QR Code Instant Couch Join (`/admin` & `/vote`):**
   - Display a locally generated QR code on `/admin` pointing to the LAN `/vote` URL so guests can scan the screen with their phones and jump straight into voting.
@@ -50,24 +73,7 @@ A living backlog of planned features, distribution improvements, and future enha
   - When two titles tie for #1 on `/results`, give the group two options:
     1. **Launch Bonus Round:** Open a quick head-to-head runoff ballot featuring *only* the tied contenders.
     2. **Coin Toss / Spin Wheel:** Settle the tie immediately via a randomized coin toss or spin wheel (also offered automatically if the Bonus Round itself ends in a tie).
-- [ ] **Spoiler-Free Mode (Optional "No Posters"):**
-  - Add an optional admin toggle (default: **Off**) for **"Hide Posters (No-Spoiler Mode)"** to conceal cover art during voting when desired.
-- [ ] **In-App Trailer Previews (`/vote`):**
-  - Add a **"Watch Trailer"** button on ballot cards that opens an embedded YouTube trailer modal (via TMDB's `/videos` endpoint) so undecided voters can preview a title without leaving the app.
-- [ ] **Direct "Watch Now" Deep Links (`/results`):**
-  - Add a direct **"Open in Plex / Jellyfin"** button (launching the title's server web URL) or **"Where to Watch"** link on the winning card in `/results`.
-  [ ] **Clarify Scores:**
-  - Separate ratings so Metacritic & RT are on a line that says "Critics:" and IMDB is ona line that says "Audience:" 
-  - Add TMDB audience scores to the "Audience" line
-  [ ] **Genres:**
-  - Add "Musicals" and "History" to genres.
-  - Consider merging "Action and Adventure".
-  [ ] **Exclusionary Filters:**
-  - Offer the ability to have "include" and "exclude" for each genre so you can search for things that are "Sci-fi" but NOT "Action", as an example.
-  [ ] **Checkboxes for Content Ratings:**
-  - Allow admin to select which content ratings they want included (so you can say only PG-13 and R, not G/PG, for example)
-  
-  
+
 
 ---
 
